@@ -59,7 +59,7 @@ export default function Navbar() {
     <nav className={`fixed top-0 left-0 right-0 z-[1000] px-[5vw] transition-all duration-400 ${scrolled ? 'bg-warm-white/92 backdrop-blur-md shadow-[0_8px_40px_rgba(26,26,24,0.08)] border-b border-gold/10' : 'bg-transparent border-b border-transparent'}`}>
       <div className="flex items-center justify-between h-20">
         <Link to="/" className="font-cormorant text-[26px] font-medium text-charcoal tracking-[2px]">
-          wedding <span className="text-gold italic">Moments</span>
+          Wedding <span className="text-gold italic">Photography</span>
         </Link>
 
         {/* Desktop Links */}
