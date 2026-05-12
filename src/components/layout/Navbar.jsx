@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down.mjs';
+import Menu from 'lucide-react/dist/esm/icons/menu.mjs';
+import X from 'lucide-react/dist/esm/icons/x.mjs';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,10 +38,10 @@ export default function Navbar() {
       name: 'Services', 
       path: '/services',
       dropdown: [
-        { name: 'Packages & Pricing' },
-        { name: 'Wedding Photography' },
-        { name: 'Event Photography' },
-        { name: 'Portrait Sessions' },
+        { name: 'Packages & Pricing', path: '/services' },
+        { name: 'Wedding Photography', path: '/services/wedding' },
+        { name: 'Event Photography', path: '/services/event' },
+        { name: 'Portrait Sessions', path: '/services/portrait' },
       ]
     },
     { 
@@ -79,7 +81,7 @@ export default function Navbar() {
                   {link.dropdown.map((sub) => (
                     <Link
                       key={sub.name}
-                      to={sub.filter ? `${link.path}?filter=${sub.filter}` : link.path}
+                      to={sub.path || (sub.filter ? `${link.path}?filter=${sub.filter}` : link.path)}
                       className="block px-5.5 py-2.5 text-[11.5px] tracking-[1.5px] uppercase text-warm-gray hover:text-gold hover:bg-ivory border-l-2 border-transparent hover:border-gold transition-all duration-200"
                     >
                       {sub.name}

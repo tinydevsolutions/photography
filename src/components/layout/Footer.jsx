@@ -1,5 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Camera, Share2, Video, Send as Pinterest, MessageCircle as WhatsApp } from 'lucide-react';
+import Camera from 'lucide-react/dist/esm/icons/camera.mjs';
+import Share2 from 'lucide-react/dist/esm/icons/share-2.mjs';
+import Video from 'lucide-react/dist/esm/icons/video.mjs';
+import Pinterest from 'lucide-react/dist/esm/icons/send.mjs';
+import WhatsApp from 'lucide-react/dist/esm/icons/message-circle.mjs';
 
 export default function Footer() {
   const socialIcons = [

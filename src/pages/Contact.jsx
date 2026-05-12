@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock, Camera, Share2, Video, Send as Pinterest, MessageCircle as WhatsApp } from 'lucide-react';
+import MapPin from 'lucide-react/dist/esm/icons/map-pin.mjs';
+import Phone from 'lucide-react/dist/esm/icons/phone.mjs';
+import Mail from 'lucide-react/dist/esm/icons/mail.mjs';
+import Clock from 'lucide-react/dist/esm/icons/clock.mjs';
+import Camera from 'lucide-react/dist/esm/icons/camera.mjs';
+import Share2 from 'lucide-react/dist/esm/icons/share-2.mjs';
+import Video from 'lucide-react/dist/esm/icons/video.mjs';
+import Pinterest from 'lucide-react/dist/esm/icons/send.mjs';
+import WhatsApp from 'lucide-react/dist/esm/icons/message-circle.mjs';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);

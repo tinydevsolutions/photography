@@ -9,6 +9,10 @@ import Services from './pages/Services';
 import Shop from './pages/Shop';
 import Contact from './pages/Contact';
 
+import WeddingPhotography from './pages/services/WeddingPhotography';
+import EventPhotography from './pages/services/EventPhotography';
+import PortraitSessions from './pages/services/PortraitSessions';
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -28,6 +32,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/wedding" element={<WeddingPhotography />} />
+          <Route path="/services/event" element={<EventPhotography />} />
+          <Route path="/services/portrait" element={<PortraitSessions />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>

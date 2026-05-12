@@ -1,5 +1,17 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import Clapperboard from 'lucide-react/dist/esm/icons/clapperboard.mjs';
+import Drone from 'lucide-react/dist/esm/icons/drone.mjs';
+import Camera from 'lucide-react/dist/esm/icons/camera.mjs';
+import ImageIcon from 'lucide-react/dist/esm/icons/image.mjs';
+import Gem from 'lucide-react/dist/esm/icons/gem.mjs';
+import BookOpen from 'lucide-react/dist/esm/icons/book-open.mjs';
+import Film from 'lucide-react/dist/esm/icons/film.mjs';
+import Bolt from 'lucide-react/dist/esm/icons/bolt.mjs';
+import Flower2 from 'lucide-react/dist/esm/icons/flower-2.mjs';
+import Heart from 'lucide-react/dist/esm/icons/heart.mjs';
+import Baby from 'lucide-react/dist/esm/icons/baby.mjs';
+import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right.mjs';
 import SectionHeader from '../components/ui/SectionHeader';
 
 const fadeUp = {
@@ -60,14 +72,14 @@ export default function Services() {
   ];
 
   const addons = [
-    { icon: '🎬', name: 'Highlight Reel', price: '₹12,000' },
-    { icon: '🚁', name: 'Drone Coverage', price: '₹8,000' },
-    { icon: '📸', name: 'Photo Booth', price: '₹6,000' },
-    { icon: '🖼️', name: 'Canvas Prints', price: '₹2,500' },
-    { icon: '💍', name: 'Pre-wedding Shoot', price: '₹15,000' },
-    { icon: '📔', name: 'Extra Album', price: '₹9,500' },
-    { icon: '🎞️', name: 'Film Photography', price: '₹18,000' },
-    { icon: '⚡', name: 'Rush Delivery', price: '₹5,000' },
+    { icon: <Clapperboard size={20} />, name: 'Highlight Reel', price: '₹12,000' },
+    { icon: <Drone size={20} />, name: 'Drone Coverage', price: '₹8,000' },
+    { icon: <Camera size={20} />, name: 'Photo Booth', price: '₹6,000' },
+    { icon: <ImageIcon size={20} />, name: 'Canvas Prints', price: '₹2,500' },
+    { icon: <Gem size={20} />, name: 'Pre-wedding Shoot', price: '₹15,000' },
+    { icon: <BookOpen size={20} />, name: 'Extra Album', price: '₹9,500' },
+    { icon: <Film size={20} />, name: 'Film Photography', price: '₹18,000' },
+    { icon: <Bolt size={20} />, name: 'Rush Delivery', price: '₹5,000' },
   ];
 
   return (
@@ -137,7 +149,7 @@ export default function Services() {
               whileHover={{ backgroundColor: '#f5f0e8' }}
               className="p-7 bg-warm-white transition-colors duration-300"
             >
-              <div className="text-[24px] mb-3">{addon.icon}</div>
+              <div className="text-gold mb-3">{addon.icon}</div>
               <h4 className="font-cormorant text-[17px] text-charcoal mb-1.5">{addon.name}</h4>
               <div className="text-[12px] text-gold tracking-wider">From {addon.price}</div>
             </motion.div>
@@ -148,21 +160,24 @@ export default function Services() {
       {/* Specialty Types */}
       <section className="px-[5vw] py-20 bg-cream">
         <SectionHeader 
-          eyebrow="Event Types"
+          eyebrow="Detailed Services"
           title="Ceremonies we <em>specialise in</em>"
           className="mb-10"
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: '🌸', title: 'Wedding Day', desc: 'Full ceremony, reception, family portraits, and candid storytelling across your entire celebration.' },
-            { icon: '💛', title: 'Haldi & Mehandi', desc: 'Pre-wedding celebrations captured with energy and intimacy — the joy before the ceremony.' },
-            { icon: '👶', title: 'Baby Shower', desc: 'Maternity, Seemantham, and baby shower celebrations documented with warmth and tenderness.' }
+            { icon: <Flower2 size={28} />, title: 'Wedding Photography', desc: 'Full ceremony, reception, family portraits, and candid storytelling across your entire celebration.', path: '/services/wedding' },
+            { icon: <Heart size={28} />, title: 'Event Photography', desc: 'Pre-wedding celebrations, corporate galas, and social events captured with energy and intimacy.', path: '/services/event' },
+            { icon: <Baby size={28} />, title: 'Portrait Sessions', desc: 'Personal branding, family legacy, and outdoor lifestyle sessions documented with warmth and tenderness.', path: '/services/portrait' }
           ].map((item) => (
-            <div key={item.title} className="p-8 bg-warm-white border border-gold/25">
-              <div className="text-[28px] mb-4">{item.icon}</div>
-              <h3 className="font-cormorant text-[20px] text-charcoal mb-2.5">{item.title}</h3>
-              <p className="text-[13px] text-warm-gray font-light leading-[1.7]">{item.desc}</p>
-            </div>
+            <Link key={item.title} to={item.path} className="group p-8 bg-warm-white border border-gold/25 transition-all duration-300 hover:border-gold hover:-translate-y-1 shadow-sm hover:shadow-xl">
+              <div className="text-gold mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">{item.icon}</div>
+              <h3 className="font-cormorant text-[20px] text-charcoal mb-2.5 group-hover:text-gold transition-colors">{item.title}</h3>
+              <p className="text-[13px] text-warm-gray font-light leading-[1.7] mb-6">{item.desc}</p>
+              <div className="flex items-center gap-2 text-[10px] tracking-[2px] uppercase text-gold">
+                Learn More <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </div>
+            </Link>
           ))}
         </div>
       </section>

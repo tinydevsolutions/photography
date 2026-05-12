@@ -145,26 +145,36 @@ export default function Home() {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0.5">
-          {specialties.map((spec, i) => (
-            <motion.div 
-              key={spec.name}
-              {...fadeUp}
-              transition={{ delay: i * 0.1 }}
-              className={`relative h-[400px] overflow-hidden group cursor-none ${spec.span || ''}`}
-            >
-              <div className={`photo-placeholder ${spec.style} h-full transition-transform duration-700 group-hover:scale-105`}>
-                {spec.name}
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/10 to-transparent p-8 flex flex-col justify-end group-hover:from-charcoal/90 transition-all duration-300">
-                <div className="text-[9px] tracking-[3px] uppercase text-gold-light mb-2">{spec.tag}</div>
-                <h3 className="font-cormorant text-[28px] text-white mb-2">{spec.name}</h3>
-                <p className="text-[13px] text-white/75 font-light max-w-[280px] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                  {spec.desc}
-                </p>
-                <div className="absolute top-7 right-7 w-10 h-10 border border-white/30 flex items-center justify-center text-white opacity-0 transition-all duration-300 group-hover:opacity-100">→</div>
-              </div>
-            </motion.div>
-          ))}
+          {specialties.map((spec, i) => {
+            const getPath = (name) => {
+              if (name.includes('Wedding')) return '/services/wedding';
+              if (name.includes('Portrait')) return '/services/portrait';
+              if (name.includes('Event') || name.includes('Candid')) return '/services/event';
+              return '/portfolio';
+            };
+            return (
+              <motion.div 
+                key={spec.name}
+                {...fadeUp}
+                transition={{ delay: i * 0.1 }}
+                className={`relative h-[400px] overflow-hidden group cursor-none ${spec.span || ''}`}
+              >
+                <Link to={getPath(spec.name)} className="block h-full">
+                  <div className={`photo-placeholder ${spec.style} h-full transition-transform duration-700 group-hover:scale-105`}>
+                    {spec.name}
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/10 to-transparent p-8 flex flex-col justify-end group-hover:from-charcoal/90 transition-all duration-300">
+                    <div className="text-[9px] tracking-[3px] uppercase text-gold-light mb-2">{spec.tag}</div>
+                    <h3 className="font-cormorant text-[28px] text-white mb-2">{spec.name}</h3>
+                    <p className="text-[13px] text-white/75 font-light max-w-[280px] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                      {spec.desc}
+                    </p>
+                    <div className="absolute top-7 right-7 w-10 h-10 border border-white/30 flex items-center justify-center text-white opacity-0 transition-all duration-300 group-hover:opacity-100">→</div>
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
