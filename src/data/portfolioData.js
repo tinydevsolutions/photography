@@ -1,0 +1,18 @@
+export const portfolioData = [
+  { cat: 'wedding', name: 'Sacred Vows', location: 'Madurai', style: 'pp-wedding' },
+  { cat: 'haldi', name: 'Golden Hour', location: 'Chennai', style: 'pp-haldi' },
+  { cat: 'mehandi', name: 'Lattice & Lace', location: 'Coimbatore', style: 'pp-mehandi' },
+  { cat: 'wedding', name: 'The Mandap', location: 'Trichy', style: 'pp-wedding' },
+  { cat: 'portrait', name: 'Bridal Glow', location: 'Madurai', style: 'pp-portrait' },
+  { cat: 'babyshower', name: 'First Blessings', location: 'Chennai', style: 'pp-baby' },
+  { cat: 'candid', name: 'Between Moments', location: 'Pondicherry', style: 'pp-candid' },
+  { cat: 'wedding', name: 'Kanyadaan', location: 'Salem', style: 'pp-wedding' },
+  { cat: 'haldi', name: 'Turmeric Tales', location: 'Madurai', style: 'pp-haldi' },
+  { cat: 'mehandi', name: 'Bride\'s Hands', location: 'Chennai', style: 'pp-mehandi' },
+  { cat: 'portrait', name: 'Family Portrait', location: 'Madurai', style: 'pp-portrait' },
+  { cat: 'babyshower', name: 'Seemantham', location: 'Trichy', style: 'pp-baby' },
+  { cat: 'candid', name: 'Dance of Joy', location: 'Coimbatore', style: 'pp-candid' },
+  { cat: 'wedding', name: 'Flower Shower', location: 'Chennai', style: 'pp-wedding' },
+  { cat: 'portrait', name: 'Studio Session', location: 'Madurai', style: 'pp-portrait' },
+  { cat: 'candid', name: 'Unscripted', location: 'Pondicherry', style: 'pp-candid' },
+];

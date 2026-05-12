@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf8f3;
+  --color-warm-white: #fffefb;
+  --color-ivory: #f5f0e8;
+  --color-gold: #c9a84c;
+  --color-gold-light: #e8d48a;
+  --color-gold-dark: #8b6914;
+  --color-charcoal: #1a1a18;
+  --color-warm-gray: #6b6860;
+  --color-soft-gray: #d4d0c8;
+  --color-accent-rose: #c17d6e;
+  --color-accent-sage: #8a9e8c;
+  
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-jost: "Jost", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-jost bg-warm-white text-charcoal overflow-x-hidden;
+    cursor: none;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ivory;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-10 py-4 bg-gold text-warm-white font-jost text-[11px] tracking-[3px] uppercase cursor-pointer transition-all duration-300 hover:bg-gold-dark hover:-translate-y-0.5;
+  }
+  
+  .btn-outline {
+    @apply px-10 py-4 bg-transparent text-charcoal font-jost text-[11px] tracking-[3px] uppercase border border-charcoal cursor-pointer transition-all duration-300 hover:bg-charcoal hover:text-warm-white;
+  }
+
+  .section-eyebrow {
+    @apply text-[10px] tracking-[5px] uppercase text-gold mb-4 flex items-center gap-3.5 before:content-[''] before:w-[30px] before:h-[1px] before:bg-gold;
+  }
+
+  .section-title {
+    @apply font-cormorant text-[clamp(32px,4vw,52px)] font-normal leading-[1.2] text-charcoal mb-5;
+  }
+
+  .section-title em {
+    @apply italic text-gold;
+  }
+
+  .photo-placeholder {
+    @apply w-full h-full min-h-[160px] flex items-center justify-center font-cormorant italic text-[13px] text-white/70 tracking-[1px];
+  }
+
+  /* Specialty card patterns */
+  .pp-wedding { background-color: #634d2c; background-image: url('/assets/wedding.png'); background-size: cover; background-position: center; }
+  .pp-haldi { background-color: #b38b1d; background-image: url('/assets/haldi.png'); background-size: cover; background-position: center; }
+  .pp-mehandi { background-color: #3b4231; background-image: url('/assets/mehandi.png'); background-size: cover; background-position: center; }
+  .pp-portrait { background-color: #8b4f4f; background-image: url('/assets/portrait.png'); background-size: cover; background-position: center; }
+  .pp-baby { background-color: #c47d92; background-image: url('/assets/baby.png'); background-size: cover; background-position: center; }
+  .pp-candid { background-color: #5a7a9e; background-image: url('/assets/candid.png'); background-size: cover; background-position: center; }
+  .pp-frame { background-color: #8e7862; background-image: url('/assets/frame.png'); background-size: cover; background-position: center; }
+  .pp-album { background-color: #6d8364; background-image: url('/assets/album.png'); background-size: cover; background-position: center; }
+}
